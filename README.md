@@ -2,15 +2,20 @@
 
 <a id="top"></a>
 
-> **🌐 中文（默认）** · **[English README（文末）](#english)**
+**🌐 中文** · **[English README](#english)**
 
 > **给纯文本 LLM 一双慧眼。** 一个 DeepSeek Harness（DSH）原生 skill + 零依赖 Python CLI，
 > 为 **DeepSeek** 等纯文本模型补上**图像理解**与**文档解析**（OCR、表格、公式、PDF → Markdown），
 > 使用免费额度优先的三方多模态 API，国内网络直连、无需代理。
+>
+> **核心特色 —— 🔄 内容寻址缓存**：相同文件 + 相同问题只调一次 API（sha256 指纹、磁盘落盘、
+> 跨会话共享、TTL/LRU 自动淘汰），**避免重复请求、浪费免费额度**；再叠加零依赖
+> （纯 Python 标准库）与自愈 provider 链（模型下线 / 限流 / 坏 key 自动切换），开箱即用。
 
 [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB)](https://www.python.org/)
 [![零依赖](https://img.shields.io/badge/%E9%9B%B6%E4%BE%9D%E8%B5%96-%E6%A0%87%E5%87%86%E5%BA%93-brightgreen)](scripts/mm_cli.py)
+[![缓存](https://img.shields.io/badge/%E7%BC%93%E5%AD%98-%E5%86%85%E5%AE%B9%E5%AF%BB%E5%9D%80-28a745)](#缓存)
 [![DSH](https://img.shields.io/badge/DSH-%E5%8E%9F%E7%94%9F%20skill-4B32C3)](https://github.com/deepseek-ai/dsh)
 
 ## 慧眼
@@ -266,6 +271,13 @@ $CLI doc parse huge.log           # → 输出超限，返回落盘路径，由 
 > parsing** (OCR, tables, formulas, PDF → Markdown) to any text-only model such
 > as **DeepSeek**, using free-tier-first third-party multimodal APIs. All
 > default providers are reachable from mainland China without a proxy.
+>
+> **Key feature — 🔄 content-addressed caching**: the same file + the same
+> prompt hits the API only once (sha256 fingerprint, disk-backed, shared
+> across sessions, auto-evicted via TTL/LRU) — **no repeated requests, no
+> wasted free quota** — on top of zero dependencies (pure Python stdlib) and a
+> self-healing provider chain (auto-rotation on model deprecation / rate
+> limits / bad keys).
 
 ## Why this skill?
 
