@@ -1,5 +1,9 @@
 # dsh-multimodal-skill · 慧眼
 
+<a id="top"></a>
+
+> **🌐 中文（默认）** · **[English README（文末）](#english)**
+
 > **给纯文本 LLM 一双慧眼。** 一个 DeepSeek Harness（DSH）原生 skill + 零依赖 Python CLI，
 > 为 **DeepSeek** 等纯文本模型补上**图像理解**与**文档解析**（OCR、表格、公式、PDF → Markdown），
 > 使用免费额度优先的三方多模态 API，国内网络直连、无需代理。
@@ -254,6 +258,8 @@ $CLI doc parse huge.log           # → 输出超限，返回落盘路径，由 
 ---
 
 # English
+
+> **[中文版（默认）](#top)** · English
 
 > **Give text-only LLMs eyes.** A DeepSeek Harness (DSH) native skill + a
 > zero-dependency Python CLI that adds **image understanding** and **document
