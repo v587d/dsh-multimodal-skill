@@ -1,0 +1,22 @@
+{
+  "name": "dsh-multimodal-skill",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness skill: give text-only LLMs multimodal abilities — image understanding and document parsing (OCR, tables, formulas, PDF -> Markdown) via free third-party APIs. Pure Python stdlib CLI, zero pip dependencies, adaptive provider fallback, works from mainland China.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "skill",
+    "multimodal",
+    "vision",
+    "ocr",
+    "document-parsing",
+    "pdf",
+    "image-understanding",
+    "deepseek",
+    "paddleocr",
+    "glm",
+    "qwen-vl",
+    "mineru"
+  ],
+  "license": "MIT"
+}

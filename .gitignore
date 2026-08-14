@@ -1,0 +1,8 @@
+.env
+config.json
+research.md
+.pi-subagents/
+__pycache__/
+*.pyc
+cache/
+session.jsonl

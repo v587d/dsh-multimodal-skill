@@ -1,0 +1,80 @@
+// dsh-multimodal-skill configuration template (JSONC — comments allowed)
+// =================================================================
+// HOW TO USE
+//   1. Copy this file to:  ~/.config/multimodal-skill/config.json
+//      (or run `mm_cli.py config open` — it creates & opens the default file)
+//   2. Edit and save. No restart needed: the CLI reads it on every run.
+//   3. Priority: $MM_SKILL_CONFIG > ~/.config/multimodal-skill/config.json
+//                > <skill>/config.json  (dev/testing only; may be overwritten by skill updates)
+//
+// NOTE
+//   - Hosts (Pi / DeepSeek Harness) have no skill-level config mechanism and do
+//     NOT auto-migrate this file — create it manually or via `config open`.
+//     This file follows the XDG convention; keeping user config in
+//     ~/.config/... survives skill updates.
+//   - The provider LIST is fixed in code (each provider speaks a different
+//     protocol). Config can only OVERRIDE model candidates and default
+//     chains — it cannot add or remove providers. See `mm_cli.py providers`.
+//
+// PIPELINES (xxx_chain) — which providers serve which command:
+//   doc_chain   -> `doc parse`   (PDF/document/image -> Markdown)
+//   image_chain -> `image ask`   (image QA / description)
+//
+// MODEL LISTS — tried in order; the first one that works wins
+// (paid models first = paid-first; failed/obsolete ids are skipped automatically):
+//   image_models -> used by `image ask`
+//   doc_models   -> used by `doc parse`
+//   ocr_models   -> used by `doc parse --is-ocr` (pure OCR models)
+
+{
+  // Default provider chains for each pipeline. Edit to reorder/remove.
+  "doc_chain": ["paddleocr", "mineru", "siliconflow"],
+  "image_chain": ["zhipu", "siliconflow", "dashscope"],
+
+  "providers": {
+    // ---- Zhipu GLM — image understanding (OpenAI-compatible) ----
+    // Free tier: glm-4v-flash (fully free, default). Paid models e.g. glm-4.5v / glm-4.6v.
+    "zhipu": {
+      "image_models": ["glm-4v-flash", "glm-4.6v-flash", "glm-4.1v-thinking-flash"]
+    },
+
+    // ---- SiliconFlow — image + document (OpenAI-compatible) ----
+    // Pay-per-use; DeepSeek-OCR measured ~zero cost on free credit.
+    "siliconflow": {
+      "image_models": ["Qwen/Qwen3-VL-8B-Instruct", "Qwen/Qwen3-VL-32B-Instruct"],
+      "doc_models": ["deepseek-ai/DeepSeek-OCR", "PaddlePaddle/PaddleOCR-VL-1.5"]
+    },
+
+    // ---- Alibaba DashScope — image + document (OpenAI-compatible) ----
+    // Free quota: ~1M tokens per model for 90 days (Beijing region).
+    "dashscope": {
+      "image_models": ["qwen-vl-max", "qwen-vl-plus"],
+      "doc_models": ["qwen-vl-ocr"]
+    },
+
+    // ---- PaddleOCR official API — document parsing (async job) ----
+    // Free: 3000 pages/day per model. doc_models = layout parsing VLMs;
+    // ocr_models = pure OCR (PP-OCRv6/5), used with --is-ocr.
+    "paddleocr": {
+      "doc_models": ["PaddleOCR-VL-1.6", "PaddleOCR-VL-1.5", "PaddleOCR-VL", "PP-StructureV3"],
+      "ocr_models": ["PP-OCRv6", "PP-OCRv5"]
+    },
+
+    // ---- MinerU — document parsing (flash: no key; precision v4: URL only) ----
+    // No model list: flash uses a fixed server-side pipeline;
+    // precision v4 model_version is chosen via `doc parse --precision` (pipeline/vlm/MinerU-HTML).
+    "mineru": {}
+  },
+
+  // ---- Output limits for every string handed to the LLM (doc parse / image ask) ----
+  // Four checks: total bytes, total lines, single-line bytes, estimated tokens
+  // (CJK-weighted estimator: CJK ~1 token/char, other ~1/3.5). Over-limit policy
+  // is TBD (currently: stderr warning + meta.over flags, full text still emitted).
+  "limits": {
+    "max_bytes": 5242880,        // output UTF-8 byte cap (default 5MB)
+    "max_lines": 20000,          // output line cap
+    "max_line_bytes": 4096,      // single-line byte cap (guards minified/base64)
+    "max_tokens": 65536,         // estimated token cap (default 64K)
+    "hard_max_bytes": 20971520   // input file hard cap, stat pre-check before read
+  }
+}
